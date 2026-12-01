@@ -34,6 +34,7 @@ button.go:disabled{opacity:.45;cursor:default}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 footer{margin-top:30px;font-size:12px;color:#e8c9a8}
 @media(prefers-reduced-motion:reduce){.door{transition:none}#scene{animation:none}}
+#mts-music{position:fixed;bottom:14px;right:14px;z-index:1000;padding:9px 13px;border:1px solid #ffd98a88;border-radius:18px;background:#2a0d10ed;color:#ffe9d0;font:12px system-ui;cursor:pointer}
 </style></head><body>
 <main>
 <div class="brand">mymy Caffe</div>
@@ -51,6 +52,7 @@ footer{margin-top:30px;font-size:12px;color:#e8c9a8}
 <div class="pw">Powered by meTimeShare</div>
 <footer>#mymy Caffe｜#真_人機協作 · 完美版</footer>
 </main>
+<button id="mts-music" type="button" aria-pressed="false">開啟風雨聲</button>
 <script>
 
 
@@ -68,4 +70,18 @@ go.onclick=()=>{if(sel<0)return;const s=scenes[sel];stage.classList.add('opened'
 setTimeout(()=>{document.getElementById('sceneTitle').textContent=s.t;const L=document.getElementById('lines');L.replaceChildren();s.l.forEach(x=>{const p=document.createElement('p');p.textContent=x;L.append(p)});
 sc.style.setProperty('--c',s.c);sc.hidden=false;sc.setAttribute('tabindex','-1');sc.focus({preventScroll:true});sc.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});st.textContent=''},1100)};
 document.getElementById('again').onclick=()=>{stage.classList.remove('opened');sc.hidden=true;sel=-1;go.disabled=true;[...picks.children].forEach(x=>x.setAttribute('aria-pressed','false'));st.textContent='請先揀一個顏色。';window.scrollTo({top:0,behavior:'smooth'})};
+</script>
+<script>
+const rain=(()=>{let ctx=null,nodes=[],on=false;
+function noise(){const len=ctx.sampleRate*2,b=ctx.createBuffer(1,len,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const s=ctx.createBufferSource();s.buffer=b;s.loop=true;return s}
+function start(){const s1=noise(),lp=ctx.createBiquadFilter(),g1=ctx.createGain();lp.type='lowpass';lp.frequency.value=420;g1.gain.value=.16;s1.connect(lp);lp.connect(g1);g1.connect(ctx.destination);s1.start();
+const s2=noise(),bp=ctx.createBiquadFilter(),g2=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain();bp.type='bandpass';bp.frequency.value=3200;bp.Q.value=.7;g2.gain.value=.05;lfo.frequency.value=.13;lg.gain.value=.02;lfo.connect(lg);lg.connect(g2.gain);s2.connect(bp);bp.connect(g2);g2.connect(ctx.destination);s2.start();lfo.start();
+nodes=[s1,s2,lfo]}
+function stop(){nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[]}
+return{toggle:async()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)throw new Error('no audio');if(!ctx)ctx=new A();if(ctx.state==='suspended')await ctx.resume();on=!on;if(on)start();else stop();this._ctx=ctx;return on}}})();
+function doorSound(){if(!rain||!rain._ctx)return;const ctx=rain._ctx;if(ctx.state!=='running')return;const t=ctx.currentTime;
+const o=ctx.createOscillator(),g=ctx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(55,t+.9);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+1);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.05);
+const n=(()=>{const len=ctx.sampleRate*1.2,b=ctx.createBuffer(1,len,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);const s=ctx.createBufferSource();s.buffer=b;return s})(),bp=ctx.createBiquadFilter(),ng=ctx.createGain();bp.type='bandpass';bp.frequency.setValueAtTime(600,t);bp.frequency.exponentialRampToValueAtTime(1800,t+.7);ng.gain.setValueAtTime(.09,t);ng.gain.exponentialRampToValueAtTime(.0001,t+.9);n.connect(bp);bp.connect(ng);ng.connect(ctx.destination);n.start(t)}
+document.getElementById('mts-music').addEventListener('click',async e=>{const b=e.currentTarget;try{const on=await rain.toggle();b.textContent=on?'關閉雨聲':'開啟雨聲';b.setAttribute('aria-pressed',String(on))}catch(x){b.textContent='雨聲未能開啟，再撳一次'}});
+const goBtn=document.getElementById('go'),_go=goBtn.onclick;goBtn.onclick=function(){doorSound();return _go.apply(this,arguments)};
 </script></body></html>
