@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mymy Caffe｜短暫放空時光門</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mymy Caffe｜魔法門</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:#fff4e4;font-family:system-ui,-apple-system,'Microsoft JhengHei',sans-serif;background:radial-gradient(800px 500px at 50% 20%,#6b3a2a66,transparent 70%),linear-gradient(180deg,#2f1a12,#1a0d09);transition:background .6s}
@@ -37,26 +37,28 @@ footer{margin-top:30px;font-size:12px;color:#e8c9a8}
 </style></head><body>
 <main>
 <div class="brand">mymy Caffe</div>
-<h1>短暫放空時光門</h1>
+<h1>魔法門</h1>
 <p>做大人好辛苦，暫時放低一陣。<br>揀一個顏色，轉動門上嘅轉盤，開門。</p>
 <div class="stage" id="stage"><div class="frame"><div class="light"></div></div>
 
 <div class="door"><div class="dial"><i id="needle"></i></div><span class="knob"></span></div></div>
 <div class="picks" id="picks"></div>
 
-<div class="names"><span>黑</span><span>紅</span><span>黃</span><span>藍</span></div>
+<div class="names"><span>黑</span><span>紅</span><span>綠</span><span>藍</span></div>
 <button class="go" id="go" disabled>開門</button>
 <p id="status" role="status" aria-live="polite">請先揀一個顏色。</p>
 <section id="scene" hidden aria-labelledby="sceneTitle"><h2 id="sceneTitle"></h2><div id="lines"></div><button class="go again" id="again">再揀一道門</button></section>
 <div class="pw">Powered by meTimeShare</div>
-<footer>#mymy Caffe｜#真_人機協作 · 第一版</footer>
+<footer>#mymy Caffe｜#真_人機協作 · 完美版</footer>
 </main>
 <script>
+
+
 const scenes=[
-{k:'黑',c:'#1c1c22',glow:'#9a9ab855',t:'黑色門 · 返去童年',l:['細個嗰陣，天黑咗都未肯瞓。','世界好大，煩惱好細。','今晚，你可以細細個咁，休息一陣。']},
-{k:'紅',c:'#d62f3a',glow:'#ff7a6a66',t:'紅色門 · 屋企嘅燈',l:['屋企盞燈，一直都係暖嘅。','有人叫你食飯，就知道自己有人等。','你都係，被人掛住嘅人。']},
-{k:'黃',c:'#f0b93a',glow:'#ffd96688',t:'黃色門 · 放學後',l:['書包放低，零食拎出嚟。','今日冇功課，亦冇人催你。','就咁坐一陣，已經好足夠。']},
-{k:'藍',c:'#3b6fb5',glow:'#7fb2e066',t:'藍色門 · 窗邊一杯',l:['窗邊一杯熱飲，雨聲好細。','唔使答任何人，亦唔使諗下一步。','放空五分鐘，世界會等你。']}];
+{k:'黑',c:'#1c1c22',glow:'#9a9ab855',t:'戰爭的痛恨',l:['願每個人都能被溫柔對待。','願世界少一點仇恨。','多一點理解。']},
+{k:'紅',c:'#d62f3a',glow:'#ff7a6a66',t:'命運的枷鎖',l:['願你有勇氣走出困住你的地方。','也相信總有一扇門。','為你而開。']},
+{k:'綠',c:'#90ee90',glow:'#ffd96688',t:'生命的理解',l:['願你學會聆聽生命。','也學會原諒自己。','慢慢長成自己喜歡的樣子。']},
+{k:'藍',c:'#3b6fb5',glow:'#7fb2e066',t:'愛與成長',l:['願你在愛裡學會溫柔。','也在成長裡學會堅強。','成為更完整的自己。']}];
 const picks=document.getElementById('picks'),go=document.getElementById('go'),stage=document.getElementById('stage'),needle=document.getElementById('needle'),st=document.getElementById('status'),sc=document.getElementById('scene');
 let sel=-1;
 scenes.forEach((s,i)=>{const b=document.createElement('button');b.className='pick';b.style.setProperty('--c',s.c);b.setAttribute('aria-label',s.k+'色');b.setAttribute('aria-pressed','false');
