@@ -55,10 +55,10 @@ footer{margin-top:30px;font-size:12px;color:#e8c9a8}
 
 
 const scenes=[
-{k:'黑',c:'#1c1c22',glow:'#9a9ab855',t:'戰爭的痛恨',l:['願每個人都能被溫柔對待。','願世界少一點仇恨。','多一點理解。']},
-{k:'紅',c:'#d62f3a',glow:'#ff7a6a66',t:'命運的枷鎖',l:['願你有勇氣走出困住你的地方。','也相信總有一扇門。','為你而開。']},
-{k:'綠',c:'#90ee90',glow:'#ffd96688',t:'生命的理解',l:['願你學會聆聽生命。','也學會原諒自己。','慢慢長成自己喜歡的樣子。']},
-{k:'藍',c:'#3b6fb5',glow:'#7fb2e066',t:'愛與成長',l:['願你在愛裡學會溫柔。','也在成長裡學會堅強。','成為更完整的自己。']}];
+{k:'黑',c:'#1c1c22',glow:'#9a9ab855',t:'《 戰爭的痛恨 》',l:['願每個人都能被溫柔對待。','願世界少一點仇恨。','多一點理解。']},
+{k:'紅',c:'#d62f3a',glow:'#ff7a6a66',t:'《 命運的枷鎖 》',l:['願你有勇氣走出困住你的地方。','也相信總有一扇門。','為你而開。']},
+{k:'綠',c:'#90ee90',glow:'#ffd96688',t:'《 生命的理解 》',l:['願你學會聆聽生命。','也學會原諒自己。','慢慢長成自己喜歡的樣子。']},
+{k:'藍',c:'#3b6fb5',glow:'#7fb2e066',t:'《 愛與成長 》',l:['願你在愛裡學會溫柔。','也在成長裡學會堅強。','成為更完整的自己。']}];
 const picks=document.getElementById('picks'),go=document.getElementById('go'),stage=document.getElementById('stage'),needle=document.getElementById('needle'),st=document.getElementById('status'),sc=document.getElementById('scene');
 let sel=-1;
 scenes.forEach((s,i)=>{const b=document.createElement('button');b.className='pick';b.style.setProperty('--c',s.c);b.setAttribute('aria-label',s.k+'色');b.setAttribute('aria-pressed','false');
