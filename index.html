@@ -102,7 +102,9 @@ footer{margin-top:30px;font-size:12px;color:#e8c9a8}
 .stream{position:absolute;left:50%;top:118px;width:4px;height:0;margin-left:-2px;background:#4a2412;border-radius:2px;opacity:0}
 .opened .stream{animation:pour 3.6s 1.8s ease-in-out forwards}
 @keyframes pour{0%{height:0;opacity:1}12%{height:100px;opacity:1}85%{height:100px;opacity:1}100%{height:100px;opacity:0}}
-.opened .item-coffee~.steam{animation:rise 2.6s 3.4s ease-out infinite}
+
+
+
 @media(prefers-reduced-motion:reduce){.opened .coffee{animation:none;height:32px}.opened .kettle,.opened .stream{animation:none}}
 
 
@@ -133,6 +135,15 @@ linear-gradient(#f0b94a,#d98f2a);opacity:0}
 
 .item-rice .plate{background:#bfe0f5;box-shadow:0 4px 0 #8fbfdf,inset 0 0 0 4px #d6ecfa}
 
+.steam{position:absolute;bottom:112px;width:6px;height:26px;border-radius:6px;background:rgba(255,244,228,.55);filter:blur(3px);opacity:0}
+.s1{left:calc(50% - 14px)}
+.s2{left:calc(50% - 2px)}
+.s3{left:calc(50% + 10px)}
+.opened .steam{animation:rise 2.6s 3.4s ease-out infinite}
+.opened .s2{animation-delay:4s}
+.opened .s3{animation-delay:4.6s}
+@keyframes rise{0%{transform:translateY(0) scaleX(1);opacity:0}30%{opacity:.6}100%{transform:translateY(-34px) scaleX(1.8);opacity:0}}
+
 </style></head><body>
 
 <main>
@@ -156,6 +167,8 @@ linear-gradient(#f0b94a,#d98f2a);opacity:0}
 <div class="item item-soy"><div class="plate"></div><div class="bun"></div><div class="butter"></div></div>
 
 <div class="steam s1"></div><div class="steam s2"></div><div class="steam s3"></div>
+
+
 
 <div class="counter"></div>
 </div>
@@ -208,6 +221,6 @@ return{toggle:async()=>{const A=window.AudioContext||window.webkitAudioContext;i
 function doorSound(){if(!rain||!rain._ctx)return;const ctx=rain._ctx;if(ctx.state!=='running')return;const t=ctx.currentTime;
 const o=ctx.createOscillator(),g=ctx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(55,t+.9);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+1);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.05);
 const n=(()=>{const len=ctx.sampleRate*1.2,b=ctx.createBuffer(1,len,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);const s=ctx.createBufferSource();s.buffer=b;return s})(),bp=ctx.createBiquadFilter(),ng=ctx.createGain();bp.type='bandpass';bp.frequency.setValueAtTime(600,t);bp.frequency.exponentialRampToValueAtTime(1800,t+.7);ng.gain.setValueAtTime(.09,t);ng.gain.exponentialRampToValueAtTime(.0001,t+.9);n.connect(bp);bp.connect(ng);ng.connect(ctx.destination);n.start(t)}
-document.getElementById('mts-music').addEventListener('click',async e=>{const b=e.currentTarget;try{const on=await rain.toggle();b.textContent=on?'關閉雨聲':'開啟雨聲';b.setAttribute('aria-pressed',String(on))}catch(x){b.textContent='雨聲未能開啟，再撳一次'}});
+document.getElementById('mts-music').addEventListener('click',async e=>{const b=e.currentTarget;try{const on=await rain.toggle();b.textContent=on?'關閉風雨聲':'開啟風雨聲';b.setAttribute('aria-pressed',String(on))}catch(x){b.textContent='風雨聲未能開啟，再撳一次'}});
 const goBtn=document.getElementById('go'),_go=goBtn.onclick;goBtn.onclick=function(){doorSound();return _go.apply(this,arguments)};
 </script></body></html>
