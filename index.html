@@ -162,7 +162,7 @@ linear-gradient(#f0b94a,#d98f2a);opacity:0}
 <main>
 <div class="brand">mymy Caffe</div>
 <h1>魔法門</h1>
-<p>做大人好辛苦，暫時放低一陣。<br>揀一個顏色，轉動門上嘅轉盤，開門。</p>
+<p>做大人好辛苦 | 暫時放低一陣<br></p>
 <div class="stage" id="stage">
 
 <div class="frame"><div class="light"></div>
@@ -194,8 +194,8 @@ linear-gradient(#f0b94a,#d98f2a);opacity:0}
 
 <div class="names"><span>黑</span><span>紅</span><span>綠</span><span>藍</span></div>
 <button class="go" id="go" disabled>開門</button>
-<p id="status" role="status" aria-live="polite">請先揀一個顏色。</p>
-<section id="scene" hidden aria-labelledby="sceneTitle"><h2 id="sceneTitle"></h2><div id="lines"></div><button class="go again" id="again">再揀一道門</button></section>
+<p id="status" role="status" aria-live="polite">揀一個顏色 | 轉動門上嘅轉盤</p>
+<section id="scene" hidden aria-labelledby="sceneTitle"><h2 id="sceneTitle"></h2><div id="lines"></div><button class="go again" id="again">再揀一個顏色</button></section>
 <div class="pw">Powered by meTimeShare</div>
 <footer>#mymy Caffe｜#真_人機協作 · 完美版</footer>
 </main>
@@ -204,10 +204,10 @@ linear-gradient(#f0b94a,#d98f2a);opacity:0}
 
 
 const scenes=[
-{k:'黑',c:'#1c1c22',glow:'#9a9ab855',t:'《 戰爭的痛恨 》',l:['願每個人都能被溫柔對待。','願世界少一點仇恨。','多一點理解。']},
-{k:'紅',c:'#d62f3a',glow:'#ff7a6a66',t:'《 命運的枷鎖 》',l:['願你有勇氣走出困住你的地方。','也相信總有一扇門。','為你而開。']},
-{k:'綠',c:'#90ee90',glow:'#ffd96688',t:'《 生命的理解 》',l:['願你學會聆聽生命。','也學會原諒自己。','慢慢長成自己喜歡的樣子。']},
-{k:'藍',c:'#3b6fb5',glow:'#7fb2e066',t:'《 愛與成長 》',l:['願你在愛裡學會溫柔。','也在成長裡學會堅強。','成為更完整的自己。']}];
+{k:'黑',c:'#1c1c22',glow:'#9a9ab855',t:'《 戰爭的痛恨 》',l:['願每個人都能被溫柔對待','願世界少一點仇恨','多一點理解']},
+{k:'紅',c:'#d62f3a',glow:'#ff7a6a66',t:'《 命運的枷鎖 》',l:['願你有勇氣走出困住你的地方','也相信總有一扇門','為你而開']},
+{k:'綠',c:'#90ee90',glow:'#ffd96688',t:'《 生命的理解 》',l:['願你學會聆聽生命','也學會原諒自己','慢慢長成自己喜歡的樣子']},
+{k:'藍',c:'#3b6fb5',glow:'#7fb2e066',t:'《 愛與成長 》',l:['願你在愛裡學會溫柔','也在成長裡學會堅強','成為更完整的自己']}];
 const picks=document.getElementById('picks'),go=document.getElementById('go'),stage=document.getElementById('stage'),needle=document.getElementById('needle'),st=document.getElementById('status'),sc=document.getElementById('scene');
 let sel=-1;
 scenes.forEach((s,i)=>{const b=document.createElement('button');b.className='pick';b.style.setProperty('--c',s.c);b.setAttribute('aria-label',s.k+'色');b.setAttribute('aria-pressed','false');
@@ -216,7 +216,7 @@ needle.style.setProperty('--rot',(i*90)+'deg');needle.style.setProperty('--pick'
 go.onclick=()=>{if(sel<0)return;const s=scenes[sel];stage.classList.add('opened');go.disabled=true;st.textContent='門開咗……';
 setTimeout(()=>{document.getElementById('sceneTitle').textContent=s.t;const L=document.getElementById('lines');L.replaceChildren();s.l.forEach(x=>{const p=document.createElement('p');p.textContent=x;L.append(p)});
 sc.style.setProperty('--c',s.c);sc.hidden=false;sc.setAttribute('tabindex','-1');sc.focus({preventScroll:true});sc.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});st.textContent=''},1100)};
-document.getElementById('again').onclick=()=>{stage.classList.remove('opened');sc.hidden=true;sel=-1;go.disabled=true;[...picks.children].forEach(x=>x.setAttribute('aria-pressed','false'));st.textContent='請先揀一個顏色。';window.scrollTo({top:0,behavior:'smooth'})};
+document.getElementById('again').onclick=()=>{stage.classList.remove('opened');sc.hidden=true;sel=-1;go.disabled=true;[...picks.children].forEach(x=>x.setAttribute('aria-pressed','false'));st.textContent='揀一個顏色。';window.scrollTo({top:0,behavior:'smooth'})};
 
 const items=['coffee','rice','tea','soy'];
 const _go2=go.onclick;
