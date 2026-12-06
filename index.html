@@ -212,11 +212,11 @@ const picks=document.getElementById('picks'),go=document.getElementById('go'),st
 let sel=-1;
 scenes.forEach((s,i)=>{const b=document.createElement('button');b.className='pick';b.style.setProperty('--c',s.c);b.setAttribute('aria-label',s.k+'色');b.setAttribute('aria-pressed','false');
 b.onclick=()=>{if(stage.classList.contains('opened'))return;sel=i;[...picks.children].forEach((x,j)=>x.setAttribute('aria-pressed',String(j===i)));
-needle.style.setProperty('--rot',(i*90)+'deg');needle.style.setProperty('--pick',s.c);stage.style.setProperty('--glow',s.glow);go.disabled=false;st.textContent='轉盤指向「'+s.k+'色」，可以開門喇。'};picks.append(b)});
+needle.style.setProperty('--rot',(i*90)+'deg');needle.style.setProperty('--pick',s.c);stage.style.setProperty('--glow',s.glow);go.disabled=false;st.textContent='轉盤指向「'+s.k+'色」可以開門喇'};picks.append(b)});
 go.onclick=()=>{if(sel<0)return;const s=scenes[sel];stage.classList.add('opened');go.disabled=true;st.textContent='門開咗……';
 setTimeout(()=>{document.getElementById('sceneTitle').textContent=s.t;const L=document.getElementById('lines');L.replaceChildren();s.l.forEach(x=>{const p=document.createElement('p');p.textContent=x;L.append(p)});
 sc.style.setProperty('--c',s.c);sc.hidden=false;sc.setAttribute('tabindex','-1');sc.focus({preventScroll:true});sc.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});st.textContent=''},1100)};
-document.getElementById('again').onclick=()=>{stage.classList.remove('opened');sc.hidden=true;sel=-1;go.disabled=true;[...picks.children].forEach(x=>x.setAttribute('aria-pressed','false'));st.textContent='揀一個顏色。';window.scrollTo({top:0,behavior:'smooth'})};
+document.getElementById('again').onclick=()=>{stage.classList.remove('opened');sc.hidden=true;sel=-1;go.disabled=true;[...picks.children].forEach(x=>x.setAttribute('aria-pressed','false'));st.textContent='揀一個顏色';window.scrollTo({top:0,behavior:'smooth'})};
 
 const items=['coffee','rice','tea','soy'];
 const _go2=go.onclick;
